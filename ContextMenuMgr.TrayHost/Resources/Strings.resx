@@ -68,20 +68,24 @@
     <value>Exit and stop monitoring</value>
   </data>
   <data name="Tray.PendingApprovalTitle" xml:space="preserve">
-    <value>Pending review</value>
+    <value>Review menu changes</value>
   </data>
   <data name="Tray.PendingApprovalMessage" xml:space="preserve">
-    <value>New context menu item detected: {0}</value>
+    <value>{0} — Click to review the shortcuts.</value>
   </data>
   <data name="Tray.BackendUnavailable" xml:space="preserve">
     <value>Backend service is unavailable.</value>
   </data>
-  <data name="Tray.OpenWithTitle" xml:space="preserve"><value>Open With review</value></data>
-  <data name="Tray.OpenWithMessage" xml:space="preserve"><value>Open With registrations need review. Open Pending Approvals to inspect them.</value></data>
+  <data name="Tray.OpenWithTitle" xml:space="preserve"><value>Open With choices changed</value></data>
+  <data name="Tray.OpenWithMessage" xml:space="preserve"><value>Pending entries: {0}. Click to review which apps can appear in Open With.</value></data>
   <data name="Tray.InterceptNewMenuItems" xml:space="preserve"><value>Intercept new menu items</value></data>
   <data name="Tray.InterceptOpenWith" xml:space="preserve"><value>Intercept Open With registrations</value></data>
-  <data name="Tray.InterceptWpsOpenWith" xml:space="preserve"><value>WPS Open With tampering detection</value></data>
+  <data name="Tray.InterceptWpsOpenWith" xml:space="preserve"><value>Watch WPS and Office changes</value></data>
   <data name="Tray.InterceptionUpdateFailed" xml:space="preserve"><value>The setting update could not be confirmed. The current service state has been reloaded.</value></data>
   <data name="Tray.InterceptionUnknown" xml:space="preserve"><value>The setting state could not be verified. Reopen the tray menu to refresh; the switches stay unavailable until the service responds.</value></data>
   <data name="Tray.InvokeAction" xml:space="preserve"><value>Execute</value></data>
+  <data name="Tray.BlockedTitle" xml:space="preserve"><value>Shortcuts blocked: {0}</value></data>
+  <data name="Tray.ReviewHint" xml:space="preserve"><value>Click to choose which shortcuts to show.</value></data>
+  <data name="Tray.MixedMessage" xml:space="preserve"><value>Open With entries also pending: {0}. Click to review both lists.</value></data>
+  <data name="Tray.BlockedMessage" xml:space="preserve"><value>{0} — Dismiss to leave hidden or click to review.</value></data>
 </root>

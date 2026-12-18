@@ -208,7 +208,7 @@
     <value>Pending Review</value>
   </data>
   <data name="PendingApprovalDescription" xml:space="preserve">
-    <value>Newly detected items appear here in a disabled state so you can allow them, keep them disabled, or remove them.</value>
+    <value>Choose which shortcuts appear on right-click and which apps appear in Open With. A change alone does not indicate a threat.</value>
   </data>
   <data name="PendingApprovalBadge" xml:space="preserve">
     <value>Needs review</value>
@@ -651,7 +651,7 @@ Continue anyway? (Not recommended)</value>
     <value>The frontend, backend, and tray logs were cleared.</value>
   </data>
   <data name="ProtectionTitle" xml:space="preserve">
-    <value>Enhancement</value>
+    <value>Menu protection</value>
   </data>
   <data name="UtilitiesTitle" xml:space="preserve">
     <value>Utilities</value>
@@ -669,10 +669,10 @@ Continue anyway? (Not recommended)</value>
     <value>When disabled, the tray process keeps running and notifications still work, but the icon is hidden from the notification area.</value>
   </data>
   <data name="Settings.KeepBackgroundAfterClose" xml:space="preserve">
-    <value>Keep tray and backend running after closing the main window</value>
+    <value>Keep monitoring after closing the window</value>
   </data>
   <data name="Settings.KeepBackgroundAfterClose.Description" xml:space="preserve">
-    <value>When enabled, closing the main window only exits the frontend UI process while the tray process and backend service continue running.</value>
+    <value>The service and tray stay active to detect changes and send alerts. Hiding the tray icon does not mute alerts.</value>
   </data>
   <data name="LockNewContextMenuItemsLabel" xml:space="preserve">
     <value>Block new context menu items at the registry permission level</value>
@@ -1741,10 +1741,10 @@ Continue anyway? (Not recommended)</value>
     <value>Portable needs to temporarily stop the Context Menu Manager Plus Service. The Installer can start it again when needed. Choose OK to stop the Service and continue.</value>
   </data>
   <data name="Settings.InterceptNewMenuItems" xml:space="preserve"><value>Intercept new menu items</value></data>
-  <data name="Settings.InterceptNewMenuItems.Description" xml:space="preserve"><value>Automatically disable new menu items detected while the service is running and submit them for review. Turning this off keeps existing reviews and disabled items.</value></data>
+  <data name="Settings.InterceptNewMenuItems.Description" xml:space="preserve"><value>Hide supported new right-click shortcuts while monitoring. Review them later. Turning this off leaves previous decisions in place.</value></data>
   <data name="Settings.InterceptOpenWith" xml:space="preserve"><value>Intercept Open With registrations</value></data>
-  <data name="Settings.InterceptOpenWith.Description" xml:space="preserve"><value>Pause or resume automatic isolation and authorized protection of Applications registrations. Existing reviews and protection rules are retained.</value></data>
-  <data name="Settings.InterceptWpsOpenWith" xml:space="preserve"><value>Detect WPS Open With tampering</value></data>
+  <data name="Settings.InterceptOpenWith.Description" xml:space="preserve"><value>Hold supported changes to the Open With app list for review. Turning this off pauses protection but keeps rules and pending reviews.</value></data>
+  <data name="Settings.InterceptWpsOpenWith" xml:space="preserve"><value>Watch WPS and Office changes</value></data>
   <data name="Settings.InterceptWpsOpenWith.Description" xml:space="preserve"><value>Detect new WPS/Office association, icon and New-menu findings for review. This does not automatically change default apps; turning it off retains review records.</value></data>
   <data name="DialogRetry" xml:space="preserve">
     <value>Retry</value>
@@ -1777,4 +1777,14 @@ Continue anyway? (Not recommended)</value>
     <value>Portable Data could not be verified. Check the Data path, ownership and any unfinished migration before reopening. Do not delete existing Data without a backup.</value>
   </data>
   <data name="DiagnosticDetails" xml:space="preserve"><value>Technical details</value></data>
+  <data name="Review.Summary" xml:space="preserve"><value>All reviews: {0}    ·    Menu groups: {1}    ·    Open With: {2}</value></data>
+  <data name="Review.Empty" xml:space="preserve"><value>No reviews listed. New requests will appear here.</value></data>
+  <data name="Review.Details" xml:space="preserve"><value>Technical details</value></data>
+  <data name="Review.Hidden" xml:space="preserve"><value>Hidden. Allow to show this shortcut here. Keeping it disabled leaves the app installed.</value></data>
+  <data name="Review.Check" xml:space="preserve"><value>Review the locations above before acting. A decision applies to the entire group.</value></data>
+  <data name="Review.GuideTitle" xml:space="preserve"><value>How does this work?</value></data>
+  <data name="Review.Guide" xml:space="preserve"><value>Monitoring checks for right-click shortcuts and Open With changes. The switches under Protection control what gets held for review.&#10;&#10;A hidden shortcut stays hidden if you dismiss the alert. Allow it to use it again, or keep it disabled to finish the review. Each decision covers all locations on the card.&#10;&#10;Open With lists apps that can open a file. WPS and Office alerts can also concern icons or the New submenu. Check the details before deciding.</value></data>
+  <data name="Review.Directory" xml:space="preserve"><value>On a folder</value></data>
+  <data name="Review.Background" xml:space="preserve"><value>Inside a folder</value></data>
+  <data name="Review.Desktop" xml:space="preserve"><value>Desktop background</value></data>
 </root>

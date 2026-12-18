@@ -208,7 +208,7 @@
     <value>待審核</value>
   </data>
   <data name="PendingApprovalDescription" xml:space="preserve">
-    <value>新偵測到的功能表項目會先以停用狀態顯示在這裡，等待你允許、保持停用或移除。</value>
+    <value>這裡記錄右鍵選單和「開啟檔案」的變更。收到通知只代表清單有變動，不代表軟體有危險。</value>
   </data>
   <data name="PendingApprovalBadge" xml:space="preserve">
     <value>待審核</value>
@@ -651,7 +651,7 @@
     <value>前端、後端和系統匣記錄檔已清除。</value>
   </data>
   <data name="ProtectionTitle" xml:space="preserve">
-    <value>增強</value>
+    <value>選單保護</value>
   </data>
   <data name="UtilitiesTitle" xml:space="preserve">
     <value>輔助工具</value>
@@ -669,10 +669,10 @@
     <value>關閉後，系統匣處理程序仍會繼續執行並顯示通知，但圖示會從通知區域隱藏。</value>
   </data>
   <data name="Settings.KeepBackgroundAfterClose" xml:space="preserve">
-    <value>關閉主視窗後保留後端服務和系統匣處理程序</value>
+    <value>關閉視窗後繼續監控</value>
   </data>
   <data name="Settings.KeepBackgroundAfterClose.Description" xml:space="preserve">
-    <value>啟用後，關閉主視窗只會結束前端介面處理程序，系統匣處理程序和後端服務會繼續執行。</value>
+    <value>視窗關閉後，背景服務仍會檢查選單變更，系統匣仍會傳送提醒。隱藏圖示也會收到通知。</value>
   </data>
   <data name="LockNewContextMenuItemsLabel" xml:space="preserve">
     <value>從登錄檔權限層級禁止新增快顯功能表</value>
@@ -1741,10 +1741,10 @@
     <value>可攜版需要暫時停止 Context Menu Manager Plus 服務。安裝版之後可視需要重新啟動該服務。選擇「確定」停止服務並繼續。</value>
   </data>
   <data name="Settings.InterceptNewMenuItems" xml:space="preserve"><value>新功能表項目攔截</value></data>
-  <data name="Settings.InterceptNewMenuItems.Description" xml:space="preserve"><value>自動停用服務執行期間發現的新功能表項目並提交審核。關閉後保留既有審核和已停用項目。</value></data>
+  <data name="Settings.InterceptNewMenuItems.Description" xml:space="preserve"><value>監控期間先隱藏支援攔截的新右鍵捷徑。需要時可到「待審核」允許。關閉後不會自動還原先前隱藏的捷徑。</value></data>
   <data name="Settings.InterceptOpenWith" xml:space="preserve"><value>開啟方式攔截</value></data>
-  <data name="Settings.InterceptOpenWith.Description" xml:space="preserve"><value>控制 Applications 註冊的自動隔離與已授權保護。關閉後暫停自動處理，保留既有審核和保護規則。</value></data>
-  <data name="Settings.InterceptWpsOpenWith" xml:space="preserve"><value>WPS 開啟方式竄改攔截</value></data>
+  <data name="Settings.InterceptOpenWith.Description" xml:space="preserve"><value>有程式要加入或修改「開啟檔案」清單時，先攔下可處理的變更，等你確認。關閉會暫停保護，保留規則和待審核項目。</value></data>
+  <data name="Settings.InterceptWpsOpenWith" xml:space="preserve"><value>監測 WPS 和 Office 變更</value></data>
   <data name="Settings.InterceptWpsOpenWith.Description" xml:space="preserve"><value>偵測新增的 WPS/Office 關聯、圖示和新增功能表異常並提示審核，不自動修改預設應用程式。關閉後保留審核記錄。</value></data>
   <data name="DialogRetry" xml:space="preserve">
     <value>重試</value>
@@ -1777,4 +1777,14 @@
     <value>無法驗證可攜版 Data。請檢查 Data 路徑、歸屬和未完成的移轉後重試。刪除現有 Data 前請先備份。</value>
   </data>
   <data name="DiagnosticDetails" xml:space="preserve"><value>技術詳情</value></data>
+  <data name="Review.Summary" xml:space="preserve"><value>全部待審核 {0} 項    ·    選單 {1} 組    ·    開啟檔案 {2} 項</value></data>
+  <data name="Review.Empty" xml:space="preserve"><value>清單中暫無待審核項目。新的請求會顯示在這裡。</value></data>
+  <data name="Review.Details" xml:space="preserve"><value>技術詳細資料</value></data>
+  <data name="Review.Hidden" xml:space="preserve"><value>已隱藏。選「允許」可恢復捷徑，選「保持停用」只隱藏捷徑，不會解除安裝應用程式。</value></data>
+  <data name="Review.Check" xml:space="preserve"><value>請先核對上方的位置。你的選擇會套用到整組記錄。</value></data>
+  <data name="Review.GuideTitle" xml:space="preserve"><value>它在背景做什麼？</value></data>
+  <data name="Review.Guide" xml:space="preserve"><value>監控會檢查右鍵選單和「開啟檔案」清單的變更。哪些變更會被攔下，取決於設定裡的保護開關。&#10;&#10;關閉通知不會放行已隱藏的捷徑。需要就選「允許」，不需要就選「保持停用」結束審核。同一卡片上的位置會一起處理。&#10;&#10;「開啟檔案」決定有哪些程式可供選擇。WPS 和 Office 提醒也可能涉及檔案圖示或新增選單，處理前請先看說明。</value></data>
+  <data name="Review.Directory" xml:space="preserve"><value>在資料夾上按右鍵</value></data>
+  <data name="Review.Background" xml:space="preserve"><value>資料夾內空白處</value></data>
+  <data name="Review.Desktop" xml:space="preserve"><value>桌面空白處</value></data>
 </root>

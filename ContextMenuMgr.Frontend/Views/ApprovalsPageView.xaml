@@ -17,14 +17,22 @@
             Background="{DynamicResource LayerFillColorAltBrush}"
             Style="{StaticResource CardBorderStyle}">
             <StackPanel>
-                <ui:TextBlock
-                    FontSize="24"
-                    FontWeight="SemiBold"
-                    Text="{Binding Title}" />
+                <DockPanel>
+                    <Grid DockPanel.Dock="Right">
+                        <ui:Flyout IsOpen="{Binding IsGuideOpen, Mode=TwoWay}" Placement="Bottom">
+                            <ui:TextBlock Width="310" Text="{Binding GuideText}" TextWrapping="Wrap" />
+                        </ui:Flyout>
+                        <ui:Button Appearance="Secondary" Content="{Binding GuideTitle}" Command="{Binding ShowGuideCommand}"
+                                   Icon="{ui:SymbolIcon Symbol=Info24}" />
+                    </Grid>
+                    <ui:TextBlock FontSize="24" FontWeight="SemiBold" Text="{Binding Title}" />
+                </DockPanel>
                 <ui:TextBlock
                     Margin="0,6,0,0"
                     Opacity="0.72"
-                    Text="{Binding Description}" />
+                    Text="{Binding Description}" TextWrapping="Wrap" />
+                <ui:TextBlock Margin="0,10,0,0" FontWeight="SemiBold"
+                              Text="{Binding QueueSummary}" TextWrapping="Wrap" />
                 <ui:TextBlock
                     Margin="0,6,0,0"
                     Foreground="{DynamicResource SystemFillColorCautionBrush}"
@@ -137,7 +145,7 @@
                                 <ui:TextBlock
                                     FontSize="15"
                                     FontWeight="SemiBold"
-                                    Text="{Binding DisplayName}" />
+                                    Text="{Binding DisplayName}" TextWrapping="Wrap" />
                                 <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding CategoryTags}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -154,13 +162,11 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <ui:TextBlock
-                                    Margin="0,6,0,0"
-                                    FontFamily="Consolas"
-                                    FontSize="11"
-                                    Opacity="0.72"
-                                    Text="{Binding RegistryPath}"
-                                    TextWrapping="Wrap" />
+                                <Expander Margin="0,6,0,0"
+                                          Header="{Binding DataContext.DetailsLabel, RelativeSource={RelativeSource AncestorType=Page}}">
+                                    <ui:TextBlock FontFamily="Consolas" FontSize="12" Opacity="0.8"
+                                                  Text="{Binding RegistryPath}" TextWrapping="Wrap" />
+                                </Expander>
                                 <ui:TextBlock
                                     Margin="0,6,0,0"
                                     Text="{Binding Subtitle}"
@@ -254,19 +260,28 @@
                                         BorderBrush="{DynamicResource ControlStrokeColorSecondaryBrush}"
                                         BorderThickness="1"
                                         CornerRadius="8">
-                                        <Image
-                                            Width="20"
-                                            Height="20"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            Source="{Binding IconSource}" />
+                                        <Grid>
+                                            <ui:SymbolIcon Symbol="Apps24" FontSize="17">
+                                                <ui:SymbolIcon.Style>
+                                                    <Style TargetType="ui:SymbolIcon">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IconSource}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ui:SymbolIcon.Style>
+                                            </ui:SymbolIcon>
+                                            <Image Width="20" Height="20" Source="{Binding IconSource}" />
+                                        </Grid>
                                     </Border>
 
                                     <StackPanel Grid.Column="1">
                                         <ui:TextBlock
                                             FontSize="15"
                                             FontWeight="SemiBold"
-                                            Text="{Binding DisplayName}" />
+                                            Text="{Binding DisplayName}" TextWrapping="Wrap" />
                                         <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding CategoryTags}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
@@ -302,20 +317,27 @@
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
-                                        <ui:TextBlock
-                                            Margin="0,3,0,0"
-                                            FontSize="11"
-                                            Opacity="0.6"
-                                            Text="{Binding KeyName}"
-                                            Visibility="{Binding ShowKeyName, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                     </StackPanel>
                                 </Grid>
-                                <ui:TextBlock
-                                    Margin="0,6,0,0"
-                                    FontFamily="Consolas"
-                                    FontSize="11"
-                                    Opacity="0.72"
-                                    Text="{Binding RegistryPath}" />
+                                <Border Margin="0,8,0,0" Padding="10,2,0,2" BorderThickness="3,0,0,0"
+                                        BorderBrush="{DynamicResource AccentFillColorSecondaryBrush}">
+                                    <ui:TextBlock Text="{Binding Impact}" TextWrapping="Wrap" />
+                                </Border>
+                                <Expander Margin="0,8,0,0"
+                                          Header="{Binding DataContext.DetailsLabel, RelativeSource={RelativeSource AncestorType=Page}}">
+                                    <ItemsControl ItemsSource="{Binding SourceItems}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,4">
+                                                    <ui:TextBlock Text="{Binding KeyName}" TextWrapping="Wrap"
+                                                        Visibility="{Binding ShowKeyName, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                    <ui:TextBlock FontFamily="Consolas" FontSize="12" Opacity="0.8"
+                                                                  Text="{Binding RegistryPath}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
                                 <ui:TextBlock
                                     Margin="0,8,0,0"
                                     Opacity="0.78"
@@ -323,7 +345,7 @@
                                     TextWrapping="Wrap"
                                     ToolTip="{Binding NotesToolTip}"
                                     Visibility="{Binding ShowNotes, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
+                                <WrapPanel Margin="0,12,0,0">
                                     <ui:Button
                                         Margin="0,0,8,0"
                                         Padding="12,5"
@@ -379,7 +401,7 @@
                                             Content="{Binding DataContext.RemoveText, RelativeSource={RelativeSource AncestorType=Page}}"
                                             Icon="{ui:SymbolIcon Symbol=Delete24}" />
                                     </Grid>
-                                </StackPanel>
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
                     </Grid>

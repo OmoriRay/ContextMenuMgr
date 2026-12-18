@@ -25,6 +25,8 @@ internal sealed class TrayHostRunner : IDisposable
     private CancellationTokenSource? _controlServerCts;
 
     private bool _isClosing;
+    private readonly ApprovalDigest _digest = new();
+    private readonly Timer _digestTimer;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="TrayHostRunner"/> class.
@@ -40,6 +42,7 @@ internal sealed class TrayHostRunner : IDisposable
         _logger = logger;
         _initialShowTrayIcon = initialShowTrayIcon;
         _localization = new TrayLocalizationService();
+        _digestTimer = new Timer(_ => FlushDigest());
     }
 
     /// <summary>
@@ -102,6 +105,12 @@ internal sealed class TrayHostRunner : IDisposable
         _controlServerCts?.Dispose();
         _controlServerCts = null;
         _controlServer = null;
+
+        lock (_digest)
+        {
+            _digestTimer.Dispose();
+            _digest.Clear();
+        }
 
         _trayHost?.Dispose();
         _trayHost = null;
@@ -186,8 +195,7 @@ internal sealed class TrayHostRunner : IDisposable
                 || !string.Equals(notification.UserSid, System.Security.Principal.WindowsIdentity.GetCurrent().User?.Value,
                     StringComparison.OrdinalIgnoreCase)) return;
             _ = _logger.LogAsync($"OpenWithApprovalNotificationReceived: PendingCount={notification.OpenWithPendingCount}, Path={notification.SpecialItem?.Metadata.GetValueOrDefault("AppRegistryPath")}.");
-            _trayHost?.ShowNotification(_localization.Translate("Tray.OpenWithTitle"),
-                _localization.Translate("Tray.OpenWithMessage"));
+            QueueReview(notification);
             return;
         }
         if (notification.Kind == PipeNotificationKind.ServiceStopping)
@@ -203,10 +211,30 @@ internal sealed class TrayHostRunner : IDisposable
 
         _ = _logger.LogAsync($"Approval notification received for item {notification.Item.Id} ({notification.Item.DisplayName}).");
 
-        var title = _localization.Translate("Tray.PendingApprovalTitle");
-        var message = _localization.Format("Tray.PendingApprovalMessage", notification.Item.DisplayName);
+        if (notification.Item.IsPendingApproval)
+            QueueReview(notification);
+    }
 
-        _trayHost?.ShowNotification(title, message);
+    private void QueueReview(BackendNotification notification)
+    {
+        lock (_digest)
+        {
+            // Fixed window from the first event, even during a continuous stream.
+            if (_digest.IsEmpty)
+                _digestTimer.Change(2000, Timeout.Infinite);
+            _digest.Add(notification);
+        }
+    }
+
+    private void FlushDigest()
+    {
+        lock (_digest)
+        {
+            if (_digest.IsEmpty) return;
+            var (title, message) = _digest.Format(_localization.Translate, _localization.Format);
+            _digest.Clear();
+            _trayHost?.ShowNotification(title, message);
+        }
     }
 
     private void OnBackendUnavailable(object? sender, EventArgs e)

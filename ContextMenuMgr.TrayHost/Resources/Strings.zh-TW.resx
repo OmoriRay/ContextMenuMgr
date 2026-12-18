@@ -68,20 +68,24 @@
     <value>結束並停止監控</value>
   </data>
   <data name="Tray.PendingApprovalTitle" xml:space="preserve">
-    <value>待審核</value>
+    <value>右鍵選單有變更</value>
   </data>
   <data name="Tray.PendingApprovalMessage" xml:space="preserve">
-    <value>偵測到新的右鍵選單項目：{0}</value>
+    <value>{0}。想用這些捷徑？按一下即可查看並允許。</value>
   </data>
   <data name="Tray.BackendUnavailable" xml:space="preserve">
     <value>後端服務無法使用。</value>
   </data>
-  <data name="Tray.OpenWithTitle" xml:space="preserve"><value>開啟方式審核</value></data>
-  <data name="Tray.OpenWithMessage" xml:space="preserve"><value>開啟方式註冊需要審核，請前往待審核檢查。</value></data>
+  <data name="Tray.OpenWithTitle" xml:space="preserve"><value>「開啟檔案」的應用程式清單有變更</value></data>
+  <data name="Tray.OpenWithMessage" xml:space="preserve"><value>有 {0} 筆待確認。按一下以查看哪些程式要加入「開啟檔案」清單。</value></data>
   <data name="Tray.InterceptNewMenuItems" xml:space="preserve"><value>新功能表項目攔截</value></data>
   <data name="Tray.InterceptOpenWith" xml:space="preserve"><value>開啟方式攔截</value></data>
-  <data name="Tray.InterceptWpsOpenWith" xml:space="preserve"><value>WPS 開啟方式竄改攔截</value></data>
+  <data name="Tray.InterceptWpsOpenWith" xml:space="preserve"><value>監測 WPS 和 Office 變更</value></data>
   <data name="Tray.InterceptionUpdateFailed" xml:space="preserve"><value>設定未能切換至目標狀態，已重新讀取服務目前狀態。</value></data>
   <data name="Tray.InterceptionUnknown" xml:space="preserve"><value>暫時無法確認設定狀態。請重新開啟系統匣功能表重新整理，服務傳回狀態前開關保持無法使用。</value></data>
   <data name="Tray.InvokeAction" xml:space="preserve"><value>執行</value></data>
+  <data name="Tray.BlockedTitle" xml:space="preserve"><value>已攔截 {0} 個右鍵捷徑</value></data>
+  <data name="Tray.ReviewHint" xml:space="preserve"><value>按一下以選擇要在右鍵選單顯示的捷徑。</value></data>
+  <data name="Tray.MixedMessage" xml:space="preserve"><value>另有 {0} 筆「開啟檔案」記錄待確認。按一下以一併查看。</value></data>
+  <data name="Tray.BlockedMessage" xml:space="preserve"><value>{0}。暫時不需要就關閉通知，捷徑會保持隱藏。按一下可查看並恢復。</value></data>
 </root>

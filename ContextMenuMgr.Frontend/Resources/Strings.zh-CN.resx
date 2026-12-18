@@ -208,7 +208,7 @@
     <value>待审核</value>
   </data>
   <data name="PendingApprovalDescription" xml:space="preserve">
-    <value>新检测到的菜单项会先以禁用状态显示在这里，等待你允许、保持禁用或移除。</value>
+    <value>这里记录右键菜单和“打开方式”的变化。收到通知只表示列表变了，不代表软件有危险。</value>
   </data>
   <data name="PendingApprovalBadge" xml:space="preserve">
     <value>待审核</value>
@@ -651,7 +651,7 @@
     <value>前端、后端和托盘日志已清空。</value>
   </data>
   <data name="ProtectionTitle" xml:space="preserve">
-    <value>增强</value>
+    <value>菜单保护</value>
   </data>
   <data name="UtilitiesTitle" xml:space="preserve">
     <value>辅助工具</value>
@@ -669,10 +669,10 @@
     <value>关闭后，托盘进程仍会继续运行并显示通知，但图标会从通知区域隐藏。</value>
   </data>
   <data name="Settings.KeepBackgroundAfterClose" xml:space="preserve">
-    <value>关闭主界面后保留后端服务和托盘进程</value>
+    <value>关闭窗口后继续监控</value>
   </data>
   <data name="Settings.KeepBackgroundAfterClose.Description" xml:space="preserve">
-    <value>启用后，关闭主界面只会退出前端界面进程，托盘进程和后端服务会继续运行。</value>
+    <value>窗口关闭后，后台服务仍会检查菜单变化，托盘仍会发送提醒。隐藏托盘图标也会收到通知。</value>
   </data>
   <data name="LockNewContextMenuItemsLabel" xml:space="preserve">
     <value>从注册表权限层面禁止新增右键菜单</value>
@@ -1741,10 +1741,10 @@
     <value>便携版需要暂时停止 Context Menu Manager Plus 服务。安装版随后可以按需重新启动该服务。选择“确定”停止服务并继续。</value>
   </data>
   <data name="Settings.InterceptNewMenuItems" xml:space="preserve"><value>新菜单项拦截</value></data>
-  <data name="Settings.InterceptNewMenuItems.Description" xml:space="preserve"><value>自动禁用服务运行期间发现的新菜单项并提交审核。关闭后保留已有审核和已禁用项目。</value></data>
+  <data name="Settings.InterceptNewMenuItems.Description" xml:space="preserve"><value>监控时先隐藏支持拦截的新右键入口。想用时到“待审核”允许。关掉后，之前隐藏的入口不会自动恢复。</value></data>
   <data name="Settings.InterceptOpenWith" xml:space="preserve"><value>打开方式拦截</value></data>
-  <data name="Settings.InterceptOpenWith.Description" xml:space="preserve"><value>控制 Applications 注册的自动隔离与已授权保护。关闭后暂停自动处理，保留已有审核和保护规则。</value></data>
-  <data name="Settings.InterceptWpsOpenWith" xml:space="preserve"><value>WPS 打开方式篡改拦截</value></data>
+  <data name="Settings.InterceptOpenWith.Description" xml:space="preserve"><value>有应用想加入或修改“打开方式”列表时，先拦下可处理的变化，等你确认。关闭会暂停保护，保留已有规则和待审核项。</value></data>
+  <data name="Settings.InterceptWpsOpenWith" xml:space="preserve"><value>监测 WPS 和 Office 变化</value></data>
   <data name="Settings.InterceptWpsOpenWith.Description" xml:space="preserve"><value>检测新增的 WPS/Office 关联、图标和新建菜单异常并提示审核，不自动修改默认应用。关闭后保留审核记录。</value></data>
   <data name="DialogRetry" xml:space="preserve">
     <value>重试</value>
@@ -1777,4 +1777,14 @@
     <value>无法验证便携版 Data。请检查 Data 路径、归属和未完成的迁移后重试。删除已有 Data 前请先备份。</value>
   </data>
   <data name="DiagnosticDetails" xml:space="preserve"><value>技术详情</value></data>
+  <data name="Review.Summary" xml:space="preserve"><value>全部待审核 {0} 项    ·    菜单 {1} 组    ·    打开方式 {2} 项</value></data>
+  <data name="Review.Empty" xml:space="preserve"><value>列表中暂无待审核项。有新的请求时会显示在这里。</value></data>
+  <data name="Review.Details" xml:space="preserve"><value>技术详情</value></data>
+  <data name="Review.Hidden" xml:space="preserve"><value>已隐藏。选“允许”可恢复入口，选“保持禁用”只隐藏入口，不会卸载应用。</value></data>
+  <data name="Review.Check" xml:space="preserve"><value>请先核对上面的位置。你的选择会应用到这一整组记录。</value></data>
+  <data name="Review.GuideTitle" xml:space="preserve"><value>它在后台做什么？</value></data>
+  <data name="Review.Guide" xml:space="preserve"><value>监控会检查右键菜单和“打开方式”列表的变化。哪些变化会被拦下，取决于设置里的保护开关。&#10;&#10;划掉通知不会放行已隐藏的入口。想用就选“允许”，用不上就选“保持禁用”结束审核。同一卡片上的位置会一起处理。&#10;&#10;“打开方式”决定有哪些应用可供选择。WPS 和 Office 提醒也可能涉及文件图标或“新建”菜单，处理前请先看具体说明。</value></data>
+  <data name="Review.Directory" xml:space="preserve"><value>右键文件夹</value></data>
+  <data name="Review.Background" xml:space="preserve"><value>文件夹内空白处</value></data>
+  <data name="Review.Desktop" xml:space="preserve"><value>桌面空白处</value></data>
 </root>

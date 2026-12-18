@@ -22,7 +22,7 @@ internal sealed class TrayLocalizationService
         ["Tray.ShowMainWindow"] = "Open",
         ["Tray.ExitFull"] = "Exit and stop monitoring",
         ["Tray.PendingApprovalTitle"] = "Pending review",
-        ["Tray.PendingApprovalMessage"] = "New context menu item detected: {0}",
+        ["Tray.PendingApprovalMessage"] = "{0} — Click to review the shortcuts.",
         ["Tray.BackendUnavailable"] = "Backend service is unavailable."
     };
 

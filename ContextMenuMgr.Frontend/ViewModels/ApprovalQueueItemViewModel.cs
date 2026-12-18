@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using ContextMenuMgr.Contracts;
 using ContextMenuMgr.Frontend.Services;
 
 namespace ContextMenuMgr.Frontend.ViewModels;
@@ -27,19 +28,32 @@ public partial class ApprovalQueueItemViewModel : ObservableObject, IApprovalQue
     private IReadOnlyList<ApprovalTagChipViewModel> BuildCategoryTags()
     {
         var tags = SourceItems.Select(item => item.Category).Distinct()
-            .Select(category => new ApprovalTagChipViewModel(ContextMenuCategoryText.GetLocalizedName(category, _localization), false)).ToList();
+            .Select(category => new ApprovalTagChipViewModel(category switch
+            {
+                ContextMenuCategory.Directory => _localization.Translate("Review.Directory"),
+                ContextMenuCategory.DirectoryBackground => _localization.Translate("Review.Background"),
+                ContextMenuCategory.DesktopBackground => _localization.Translate("Review.Desktop"),
+                _ => ContextMenuCategoryText.GetLocalizedName(category, _localization)
+            }, false)).ToList();
         if (IsWindows11ContextMenu) tags.Insert(0, new ApprovalTagChipViewModel(_localization.Translate("Windows11PendingApprovalTag"), true));
         return tags;
     }
     private void SourceChanged(object? sender, PropertyChangedEventArgs e)
     {
         OnPropertyChanged(e.PropertyName);
+        if (e.PropertyName is nameof(ContextMenuItemViewModel.IsEnabled) or nameof(ContextMenuItemViewModel.IsPresentInRegistry)
+            or nameof(ContextMenuItemViewModel.IsDeleted))
+            OnPropertyChanged(nameof(Impact));
         if (e.PropertyName is nameof(ContextMenuItemViewModel.Category) or nameof(ContextMenuItemViewModel.IsWindows11ContextMenu)) RefreshLocalization();
         if (e.PropertyName is nameof(ContextMenuItemViewModel.IsPendingApproval) or nameof(ContextMenuItemViewModel.IsToggleBusy))
             OnPropertyChanged(nameof(CanReviewApproval));
     }
     public void RefreshLocalization()
-    { CategoryTags = BuildCategoryTags(); OnPropertyChanged(nameof(CategoryTags)); }
+    {
+        CategoryTags = BuildCategoryTags();
+        OnPropertyChanged(nameof(CategoryTags));
+        OnPropertyChanged(nameof(Impact));
+    }
     public void Dispose() { foreach (var item in SourceItems) item.PropertyChanged -= SourceChanged; }
 
     /// <summary>
@@ -67,6 +81,11 @@ public partial class ApprovalQueueItemViewModel : ObservableObject, IApprovalQue
     public IReadOnlyList<ApprovalTagChipViewModel> CategoryTags { get; private set; }
 
     public string DisplayName => PrimaryItem.DisplayName;
+
+    public string Impact => _localization.Translate(
+        SourceItems.All(item => !item.Entry.Id.StartsWith("special:", StringComparison.OrdinalIgnoreCase)
+            && item.IsPresentInRegistry && !item.IsDeleted && !item.IsEnabled)
+            ? "Review.Hidden" : "Review.Check");
 
     public string KeyName => PrimaryItem.KeyName;
 

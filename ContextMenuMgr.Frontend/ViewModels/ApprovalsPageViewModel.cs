@@ -108,6 +108,23 @@ public partial class ApprovalsPageViewModel : ObservableObject, IDisposable
         _navigationState.RequestOpenWith(item.Id);
     }
 
+    public string QueueSummary => Items.Count == 0
+        ? _localization.Translate("Review.Empty")
+        : string.Format(_localization.Translate("Review.Summary"),
+            Items.Count, Items.OfType<ApprovalQueueItemViewModel>().Count(),
+            Items.OfType<OpenWithApprovalItemViewModel>().Count());
+
+    public string GuideTitle => _localization.Translate("Review.GuideTitle");
+    public string GuideText => _localization.Translate("Review.Guide");
+
+    [ObservableProperty]
+    public partial bool IsGuideOpen { get; set; }
+
+    [RelayCommand]
+    private void ShowGuide() => IsGuideOpen = true;
+
+    public string DetailsLabel => _localization.Translate("Review.Details");
+
     public string AllowText => _localization.Translate("Allow");
 
     public string DenyText => _localization.Translate("Deny");
@@ -425,6 +442,10 @@ public partial class ApprovalsPageViewModel : ObservableObject, IDisposable
 
     private void RefreshLocalizedText()
     {
+        OnPropertyChanged(nameof(GuideTitle));
+        OnPropertyChanged(nameof(GuideText));
+        OnPropertyChanged(nameof(DetailsLabel));
+        OnPropertyChanged(nameof(QueueSummary));
         Title = _localization.Translate("PendingApprovalTitle");
         Description = _localization.Translate("PendingApprovalDescription");
     }
@@ -510,6 +531,7 @@ public partial class ApprovalsPageViewModel : ObservableObject, IDisposable
 
         var removed = Items.Except(grouped).ToArray();
         IncrementalCollection.Apply(Items, grouped);
+        OnPropertyChanged(nameof(QueueSummary));
         foreach (var row in removed.OfType<ApprovalQueueItemViewModel>()) row.Dispose();
 
         RefreshSelectionState();
