@@ -71,7 +71,7 @@ FrontendAutostartLauncher 优先 active console、再 active/connected Session�
 
 设计边界：单个 padded HWND 的透明边距和未展开区域不等于可交互菜单，鼠标点击这些区域按外部点击关闭，MSAA 不把阴影纳入项目边界。系统合成不能保证任意 GPU/驱动/负载下无掉帧；真实 Narrator/NVDA、前台激活、鼠标/键盘、混合 DPI、GPU reset、Windows 10/11 与高刷新率仍须交互/呈现时间线验收，静态截图和成功 Commit 不代表动画流畅。
 
-Backend → Pipe notification → 用户 TrayHost → Shell_NotifyIcon 气泡 → Frontend control Pipe/用户进程启动。只缓存最新尚未成功提交的一条；NIM_MODIFY=true 即清投递缓存，只证明 Shell 接受，不证明显示。注册/提交失败同线程 timer 每秒至多额外五次，耗尽/建 timer 失败丢弃；恢复期间 TaskbarCreated 不重置预算，也不重放已提交通知。
+Backend → Pipe notification → 用户 TrayHost → Shell_NotifyIcon 气泡 → Frontend control Pipe/用户进程启动。TrayHost 从首条有效审核提醒起合并两秒内的通知，菜单按审核逻辑键去重，“打开方式”取最近一次正数快照。气泡只概括该批变化，审核仍以页面刷新结果为准。合并后只缓存最新尚未成功提交的一条；NIM_MODIFY=true 即清投递缓存，只证明 Shell 接受，不证明显示。注册/提交失败同线程 timer 每秒至多额外五次，耗尽/建 timer 失败丢弃；恢复期间 TaskbarCreated 不重置预算，也不重放已提交通知。
 
 点击上下文只在成功提交时设置，Explorer 重启不清它。只有 NIN_BALLOONUSERCLICK 走通知激活；普通鼠标/键盘托盘选择打开主窗口。Win32 回调仅标识图标，不能区分重叠气泡的项目，常规/OpenWith 审核统一打开当前 Approvals，不猜最近 itemId。OpenWith 通知严格同 SID，diagnostic/空计数不造审批，见 [OpenWith](openwith.md)。
 

@@ -139,6 +139,7 @@ public partial class App
         services.AddSingleton<ApprovalsPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
 
+        services.AddSingleton<HomePage>();
         services.AddSingleton<FileContextMenuPage>();
         services.AddSingleton<AllObjectsContextMenuPage>();
         services.AddSingleton<FolderContextMenuPage>();

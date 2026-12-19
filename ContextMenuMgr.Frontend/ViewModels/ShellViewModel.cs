@@ -90,16 +90,35 @@ public partial class ShellViewModel : ObservableObject, IDisposable
 
     public bool IsServiceBootstrapInProgress => _workspace.IsServiceBootstrapInProgress;
 
-    /// <summary>
-    /// Gets a value indicating whether the approvals queue has at least one item.
-    /// Shares the same source count as the navigation badge.
-    /// </summary>
-    public bool HasPendingApprovals => PendingApprovalCount > 0;
+    public string this[string key] => _localization.Translate("Home." + key);
 
-    private int PendingApprovalCount =>
-        _workspace.Items.Count(static item => item.IsPendingApproval)
-        + _workspace.WpsOfficeApprovalItems.Count(static item => item.IsPendingApproval)
-        + _workspace.OpenWithReviews.Items.Count;
+    public string PreferencesHint => this[IsServiceHosting ? "PrefsHint" : "PortablePrefs"];
+
+    public string HomeHeadline => !IsServiceHosting ? this["Portable"] :
+        _pendingApprovalCount > 0 ? _localization.Format("Home.Pending", _pendingApprovalCount) :
+        _workspace.IsScanning ? this["Scanning"] : this["Empty"];
+
+    public string HomeDetail
+    {
+        get
+        {
+            if (!IsServiceHosting) return this["Manual"];
+            var names = PendingMenus.Select(row => row.DisplayName)
+                .Concat(_workspace.OpenWithReviews.Items.Select(row => row.DisplayName))
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Distinct(StringComparer.CurrentCultureIgnoreCase).Take(3);
+            var sample = string.Join(" · ", names);
+            return sample.Length == 0 ? this["Monitoring"] : sample;
+        }
+    }
+
+    private IEnumerable<ContextMenuItemViewModel> PendingMenus => _workspace.Items
+        .Concat(_workspace.WpsOfficeApprovalItems).Where(row => row.IsPendingApproval);
+
+    private int _pendingApprovalCount;
+
+    [RelayCommand]
+    private void OpenPage(Type page) => _navigationService.Navigate(page);
 
     public string FileCategoryName => _localization.Translate("FileCategoryName");
 
@@ -109,9 +128,9 @@ public partial class ShellViewModel : ObservableObject, IDisposable
 
     public string DirectoryCategoryName => _localization.Translate("DirectoryCategoryName");
 
-    public string BackgroundCategoryName => _localization.Translate("BackgroundCategoryName");
+    public string BackgroundCategoryName => _localization.Translate("Review.Background");
 
-    public string DesktopCategoryName => _localization.Translate("DesktopCategoryName");
+    public string DesktopCategoryName => _localization.Translate("Review.Desktop");
 
     public string DriveCategoryName => _localization.Translate("DriveCategoryName");
 
@@ -144,8 +163,6 @@ public partial class ShellViewModel : ObservableObject, IDisposable
     public string ApprovalsTitle => _localization.Translate("PendingApprovalTitle");
 
     public string SettingsTitle => _localization.Translate("SettingsTitle");
-
-    public string LegacyContextMenuItemsName => _localization.Translate("LegacyContextMenuItems");
 
     public InfoBadge ApprovalsBadge => _approvalsBadge;
 
@@ -360,7 +377,8 @@ public partial class ShellViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(SettingsTitle));
         OnPropertyChanged(nameof(RestartExplorerText));
         OnPropertyChanged(nameof(RefreshIconCacheText));
-        OnPropertyChanged(nameof(LegacyContextMenuItemsName));
+        OnPropertyChanged("Item[]");
+        OnPropertyChanged(nameof(PreferencesHint));
         OnPropertyChanged(nameof(GlobalSearchPlaceholder));
         OnPropertyChanged(nameof(GlobalSearchNoResults));
         RefreshGlobalSearchResults();
@@ -369,6 +387,8 @@ public partial class ShellViewModel : ObservableObject, IDisposable
 
     private void OnWorkspacePropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(ContextMenuWorkspaceService.IsScanning))
+            OnPropertyChanged(nameof(HomeHeadline));
         if (e.PropertyName == nameof(ContextMenuWorkspaceService.ConnectionStatus))
         {
             OnPropertyChanged(nameof(ConnectionStatus));
@@ -398,7 +418,11 @@ public partial class ShellViewModel : ObservableObject, IDisposable
 
     private void UpdateApprovalBadge()
     {
-        var count = PendingApprovalCount;
+        var count = PendingMenus.Select(row => ContextMenuApprovalIdentity.CreateLogicalItemKey(row.Entry))
+            .Distinct(StringComparer.OrdinalIgnoreCase).Count() + _workspace.OpenWithReviews.Items.Count;
+        _pendingApprovalCount = count;
+        OnPropertyChanged(nameof(HomeHeadline));
+        OnPropertyChanged(nameof(HomeDetail));
         _approvalsBadge.Value = count > 0 ? count.ToString() : string.Empty;
         _approvalsBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -421,14 +445,18 @@ public partial class ShellViewModel : ObservableObject, IDisposable
             }
         }
 
-        UpdateApprovalBadge();
+        if (e.Action == NotifyCollectionChangedAction.Reset
+            || e.NewItems?.Cast<ContextMenuItemViewModel>().Any(item => item.IsPendingApproval) == true
+            || e.OldItems?.Cast<ContextMenuItemViewModel>().Any(item => item.IsPendingApproval) == true)
+            UpdateApprovalBadge();
     }
 
     private void OnOpenWithReviewsChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateApprovalBadge();
 
     private void OnWorkspaceItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ContextMenuItemViewModel.IsPendingApproval))
+        if (e.PropertyName == nameof(ContextMenuItemViewModel.IsPendingApproval) ||
+            (sender is ContextMenuItemViewModel { IsPendingApproval: true } && e.PropertyName == nameof(ContextMenuItemViewModel.DisplayName)))
         {
             UpdateApprovalBadge();
         }
@@ -436,7 +464,7 @@ public partial class ShellViewModel : ObservableObject, IDisposable
 
     private void OnGlobalSearchCandidatesChanged(object? sender, EventArgs e)
     {
-        Application.Current.Dispatcher.Invoke(RefreshGlobalSearchResults);
+        RefreshGlobalSearchResults();
     }
 
     private void RefreshGlobalSearchResults()

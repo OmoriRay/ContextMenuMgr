@@ -373,7 +373,7 @@
             </Grid>
         </DataTemplate>
     </Page.Resources>
-    <Grid Margin="24">
+    <Grid Margin="4,0,4,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -381,7 +381,7 @@
         <StackPanel Grid.Row="0">
             <StackPanel>
                 <ui:TextBlock
-                    FontSize="28"
+                    FontSize="26"
                     FontWeight="SemiBold"
                     Text="{Binding Title}" />
                 <ui:TextBlock
@@ -390,8 +390,10 @@
                     Text="{Binding Description}"
                     TextWrapping="Wrap" />
             </StackPanel>
-            <TextBox
-                Margin="0,18,0,14"
+            <ui:TextBox
+                PlaceholderText="{Binding SearchLabel}"
+                ClearButtonEnabled="True"
+                Margin="0,14,0,12"
                 Padding="10,7"
                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                 ToolTip="{Binding SearchLabel}" />

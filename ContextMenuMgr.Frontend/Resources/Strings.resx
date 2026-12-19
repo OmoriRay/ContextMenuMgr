@@ -1787,4 +1787,42 @@ Continue anyway? (Not recommended)</value>
   <data name="Review.Directory" xml:space="preserve"><value>On a folder</value></data>
   <data name="Review.Background" xml:space="preserve"><value>Inside a folder</value></data>
   <data name="Review.Desktop" xml:space="preserve"><value>Desktop background</value></data>
+  <data name="Home.Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Home.Places" xml:space="preserve"><value>By location</value></data>
+  <data name="Home.System" xml:space="preserve"><value>System menus</value></data>
+  <data name="Home.Tools" xml:space="preserve"><value>Advanced tools</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>Context menus</value></data>
+  <data name="Home.Pending" xml:space="preserve"><value>Changes to review · {0}</value></data>
+  <data name="Home.Empty" xml:space="preserve"><value>No reviews listed</value></data>
+  <data name="Home.Scanning" xml:space="preserve"><value>Checking menus…</value></data>
+  <data name="Home.Portable" xml:space="preserve"><value>Manage menus on demand</value></data>
+  <data name="Home.Manual" xml:space="preserve"><value>Portable scans while open. Monitoring stops when you exit.</value></data>
+  <data name="Home.Monitoring" xml:space="preserve"><value>Blocked shortcuts appear in the review list. Dismissing a notification does not allow them.</value></data>
+  <data name="Home.Review" xml:space="preserve"><value>Open reviews</value></data>
+  <data name="Home.Tasks" xml:space="preserve"><value>Quick actions</value></data>
+  <data name="Home.Apps" xml:space="preserve"><value>Manage an app</value></data>
+  <data name="Home.AppsHint" xml:space="preserve"><value>Find its shortcuts across locations</value></data>
+  <data name="Home.Desktop" xml:space="preserve"><value>Desktop menu</value></data>
+  <data name="Home.DesktopHint" xml:space="preserve"><value>Right-click empty desktop space</value></data>
+  <data name="Home.Files" xml:space="preserve"><value>File menu</value></data>
+  <data name="Home.FilesHint" xml:space="preserve"><value>Choose actions for files</value></data>
+  <data name="Home.New" xml:space="preserve"><value>New submenu</value></data>
+  <data name="Home.NewHint" xml:space="preserve"><value>Choose which files you can create</value></data>
+  <data name="Home.Open" xml:space="preserve"><value>Open with</value></data>
+  <data name="Home.OpenHint" xml:space="preserve"><value>Manage available apps for files</value></data>
+  <data name="Home.Prefs" xml:space="preserve"><value>Protection and settings</value></data>
+  <data name="Home.PrefsHint" xml:space="preserve"><value>Review interception and startup</value></data>
+  <data name="Home.PortablePrefs" xml:space="preserve"><value>Appearance and protection</value></data>
+  <data name="Home.Help" xml:space="preserve"><value>Not sure where to start?</value></data>
+  <data name="Home.Hint" xml:space="preserve"><value>Search for an app or menu label at the top of the window to locate a shortcut.</value></data>
+  <data name="Location.File" xml:space="preserve"><value>Actions for any file. For a specific extension, open Advanced tools.</value></data>
+  <data name="Location.AllObjects" xml:space="preserve"><value>These actions apply to both files and folders.</value></data>
+  <data name="Location.Folder" xml:space="preserve"><value>Actions for folders, including virtual folders. For physical folders, see Directory.</value></data>
+  <data name="Location.Directory" xml:space="preserve"><value>Actions shown when you right-click a folder on disk.</value></data>
+  <data name="Location.Background" xml:space="preserve"><value>Right-click empty space inside a folder. Some actions also appear on the desktop.</value></data>
+  <data name="Location.Desktop" xml:space="preserve"><value>Actions on empty desktop space. Some are shared with folder backgrounds.</value></data>
+  <data name="Location.Drive" xml:space="preserve"><value>Right-click a drive or removable storage device in This PC.</value></data>
+  <data name="Location.Library" xml:space="preserve"><value>Shortcuts for Explorer libraries such as Documents and Pictures.</value></data>
+  <data name="Location.Computer" xml:space="preserve"><value>Actions for the This PC icon.</value></data>
+  <data name="Location.RecycleBin" xml:space="preserve"><value>Actions for the Recycle Bin icon.</value></data>
 </root>

@@ -12,8 +12,8 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:viewModels="clr-namespace:ContextMenuMgr.Frontend.ViewModels"
     Title="{Binding WindowTitle}"
-    Width="960"
-    Height="540"
+    Width="1080"
+    Height="700"
     MinWidth="830"
     MinHeight="410"
     d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel}"
@@ -348,29 +348,37 @@
                 </Canvas>
             </Grid>
 
-            <Grid Grid.Row="1" Margin="5,12,5,5">
+            <Grid Grid.Row="1" Margin="10,10,10,10">
                 <modernNavigation:ModernNavigationView
                     x:Name="RootNavigation"
                     IsBackButtonVisible="Collapsed"
                     IsPaneOpen="True"
                     IsPaneToggleVisible="False"
-                    OpenPaneLength="257"
+                    OpenPaneLength="214" FrameMargin="14,0,0,0"
                     PaneDisplayMode="Left">
                     <modernNavigation:ModernNavigationView.MenuItems>
                         <ui:NavigationViewItem
-                            Content="{Binding LegacyContextMenuItemsName}"
-                            Icon="{ui:SymbolIcon Symbol=Window24}"
-                            IsExpanded="True"
-                            TargetPageType="{x:Type pages:FileContextMenuPage}">
+                            Content="{Binding [Overview]}"
+                            Icon="{ui:SymbolIcon Symbol=Home24}"
+                            TargetPageType="{x:Type pages:HomePage}" />
+                        <ui:NavigationViewItem
+                            Content="{Binding ApprovalsTitle}"
+                            Icon="{ui:SymbolIcon Symbol=ChatWarning24}"
+                            InfoBadge="{Binding ApprovalsBadge}"
+                            Visibility="{Binding IsServiceHosting, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            TargetPageType="{x:Type pages:ApprovalsPage}" />
+                        <ui:NavigationViewItem
+                            Content="{Binding ApplicationGroupsPageTitle}"
+                            Icon="{ui:SymbolIcon Symbol=AppsListDetail24}"
+                            TargetPageType="{x:Type pages:ApplicationGroupsPage}" />
+                        <ui:NavigationViewItem
+                            Content="{Binding [Places]}"
+                            Icon="{ui:SymbolIcon Symbol=Folder24}">
                             <ui:NavigationViewItem.MenuItems>
                                 <ui:NavigationViewItem
                                     Content="{Binding FileCategoryName}"
                                     Icon="{ui:SymbolIcon Symbol=Document24}"
                                     TargetPageType="{x:Type pages:FileContextMenuPage}" />
-                                <ui:NavigationViewItem
-                                    Content="{Binding AllObjectsCategoryName}"
-                                    Icon="{ui:SymbolIcon Symbol=SquareMultiple24}"
-                                    TargetPageType="{x:Type pages:AllObjectsContextMenuPage}" />
                                 <ui:NavigationViewItem
                                     Content="{Binding FolderCategoryName}"
                                     Icon="{ui:SymbolIcon Symbol=Folder24}"
@@ -392,6 +400,10 @@
                                     Icon="{ui:SymbolIcon Symbol=AppsAddIn24}"
                                     TargetPageType="{x:Type pages:DriveContextMenuPage}" />
                                 <ui:NavigationViewItem
+                                    Content="{Binding AllObjectsCategoryName}"
+                                    Icon="{ui:SymbolIcon Symbol=SquareMultiple24}"
+                                    TargetPageType="{x:Type pages:AllObjectsContextMenuPage}" />
+                                <ui:NavigationViewItem
                                     Content="{Binding LibraryCategoryName}"
                                     Icon="{ui:SymbolIcon Symbol=TextNumberListLtr24}"
                                     TargetPageType="{x:Type pages:LibraryContextMenuPage}" />
@@ -403,18 +415,17 @@
                                     Content="{Binding RecycleBinCategoryName}"
                                     Icon="{ui:SymbolIcon Symbol=Delete24}"
                                     TargetPageType="{x:Type pages:RecycleBinContextMenuPage}" />
-                                <ui:NavigationViewItem
-                                    Content="{Binding ApplicationGroupsPageTitle}"
-                                    Icon="{ui:SymbolIcon Symbol=AppsListDetail24}"
-                                    TargetPageType="{x:Type pages:ApplicationGroupsPage}" />
-                                <ui:NavigationViewItem
-                                    Content="{Binding FileTypesPageTitle}"
-                                    Icon="{ui:SymbolIcon Symbol=DocumentText24}"
-                                    TargetPageType="{x:Type pages:FileTypesPage}" />
-                                <ui:NavigationViewItem
-                                    Content="{Binding MenuAnalysisTitle}"
-                                    Icon="{ui:SymbolIcon Symbol=Search24}"
-                                    TargetPageType="{x:Type pages:FileTypeMenuAnalysisPage}" />
+                            </ui:NavigationViewItem.MenuItems>
+                        </ui:NavigationViewItem>
+                        <ui:NavigationViewItem
+                            Content="{Binding Windows11PageTitle}"
+                            Icon="{ui:SymbolIcon Symbol=AppsList24}"
+                            TargetPageType="{x:Type pages:Windows11ContextMenuPage}"
+                            Visibility="{Binding IsWindows11ContextMenuSupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <ui:NavigationViewItem
+                            Content="{Binding [System]}"
+                            Icon="{ui:SymbolIcon Symbol=Window24}">
+                            <ui:NavigationViewItem.MenuItems>
                                 <ui:NavigationViewItem
                                     Content="{Binding ShellNewPageTitle}"
                                     Icon="{ui:SymbolIcon Symbol=DocumentAdd24}"
@@ -424,30 +435,33 @@
                                     Icon="{ui:SymbolIcon Symbol=Send24}"
                                     TargetPageType="{x:Type pages:SendToPage}" />
                                 <ui:NavigationViewItem
-                                    Content="{Binding WinXPageTitle}"
-                                    Icon="{ui:SymbolIcon Symbol=WindowDevTools24}"
-                                    TargetPageType="{x:Type pages:WinXPage}" />
-                                <ui:NavigationViewItem
                                     Content="{Binding OpenWithPageTitle}"
                                     Icon="{ui:SymbolIcon Symbol=Open24}"
                                     TargetPageType="{x:Type pages:OpenWithPage}" />
+                                <ui:NavigationViewItem
+                                    Content="{Binding WinXPageTitle}"
+                                    Icon="{ui:SymbolIcon Symbol=WindowDevTools24}"
+                                    TargetPageType="{x:Type pages:WinXPage}" />
                             </ui:NavigationViewItem.MenuItems>
                         </ui:NavigationViewItem>
                         <ui:NavigationViewItem
-                            Content="{Binding Windows11PageTitle}"
-                            Icon="{ui:SymbolIcon Symbol=AppsList24}"
-                            TargetPageType="{x:Type pages:Windows11ContextMenuPage}"
-                            Visibility="{Binding IsWindows11ContextMenuSupported, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                        <ui:NavigationViewItem
-                            Content="{Binding OtherRulesPageTitle}"
-                            Icon="{ui:SymbolIcon Symbol=Settings24}"
-                            TargetPageType="{x:Type pages:OtherRulesPage}" />
-                        <ui:NavigationViewItem
-                            Content="{Binding ApprovalsTitle}"
-                            Icon="{ui:SymbolIcon Symbol=ChatWarning24}"
-                            InfoBadge="{Binding ApprovalsBadge}"
-                            Visibility="{Binding IsServiceHosting, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            TargetPageType="{x:Type pages:ApprovalsPage}" />
+                            Content="{Binding [Tools]}"
+                            Icon="{ui:SymbolIcon Symbol=WindowDevTools24}">
+                            <ui:NavigationViewItem.MenuItems>
+                                <ui:NavigationViewItem
+                                    Content="{Binding FileTypesPageTitle}"
+                                    Icon="{ui:SymbolIcon Symbol=DocumentText24}"
+                                    TargetPageType="{x:Type pages:FileTypesPage}" />
+                                <ui:NavigationViewItem
+                                    Content="{Binding MenuAnalysisTitle}"
+                                    Icon="{ui:SymbolIcon Symbol=Search24}"
+                                    TargetPageType="{x:Type pages:FileTypeMenuAnalysisPage}" />
+                                <ui:NavigationViewItem
+                                    Content="{Binding OtherRulesPageTitle}"
+                                    Icon="{ui:SymbolIcon Symbol=Settings24}"
+                                    TargetPageType="{x:Type pages:OtherRulesPage}" />
+                            </ui:NavigationViewItem.MenuItems>
+                        </ui:NavigationViewItem>
                     </modernNavigation:ModernNavigationView.MenuItems>
 
                     <modernNavigation:ModernNavigationView.FooterMenuItems>

@@ -126,6 +126,9 @@ public partial class CategoryPageViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string Description { get; private set; } = string.Empty;
 
+    [ObservableProperty]
+    public partial string RegistryHint { get; private set; } = string.Empty;
+
     /// <summary>
     /// Gets or sets the search Text.
     /// </summary>
@@ -543,7 +546,8 @@ public partial class CategoryPageViewModel : ObservableObject, IDisposable
         var (nameKey, descriptionKey) = ContextMenuCategoryText.GetResourceKeys(Category);
 
         Title = _localization.Translate(nameKey);
-        Description = _localization.Translate(descriptionKey);
+        RegistryHint = _localization.Translate(descriptionKey);
+        Description = _localization.Translate($"Location.{Category}");
     }
 
     private bool MatchesSearch(ContextMenuItemViewModel item)

@@ -86,7 +86,7 @@
                         <ui:TextBlock
                             Margin="0,6,0,0"
                             Opacity="0.72"
-                            Text="{Binding Description}" />
+                            Text="{Binding Description}" TextWrapping="Wrap" ToolTip="{Binding RegistryHint}" />
                         <StackPanel Margin="0,12,0,0">
                             <StackPanel>
                                 <ui:TextBlock

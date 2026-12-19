@@ -233,8 +233,6 @@ public partial class ModernNavigationView : UserControl, INavigationView
         {
             entry.SetExpanded(!entry.IsExpanded);
 
-            // A hierarchical item is a group first. In ContextMenuMgr the legacy group also
-            // carries FileContextMenuPage for WPF-UI compatibility; its child owns navigation.
             if (HasNavigableDescendant(entry))
             {
                 ItemInvoked?.Invoke(null!, new RoutedEventArgs());

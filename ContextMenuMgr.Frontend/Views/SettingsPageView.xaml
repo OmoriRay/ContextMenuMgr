@@ -4,64 +4,70 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}">
-    <WrapPanel Margin="10,10,0,0" Orientation="Horizontal">
+    <StackPanel Margin="4,0,4,0" MaxWidth="960">
+        <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" Margin="0,2,0,14" />
         <Border
-            Margin="0,0,10,10"
+            Margin="0,0,8,12"
             Background="{DynamicResource ControlFillColorSecondaryBrush}"
             Style="{StaticResource CardBorderStyle}">
             <StackPanel>
                 <ui:TextBlock
                     FontSize="20"
                     FontWeight="SemiBold"
-                    Text="{Binding LanguageLabel}" />
-                <ComboBox
-                    Width="220"
-                    Margin="0,12,0,0"
-                    DisplayMemberPath="DisplayName"
-                    ItemsSource="{Binding AvailableLanguages}"
-                    SelectedItem="{Binding SelectedLanguage}" />
-            </StackPanel>
-        </Border>
-
-        <Border
-            Margin="0,0,10,10"
-            Background="{DynamicResource ControlFillColorSecondaryBrush}"
-            Style="{StaticResource CardBorderStyle}">
-            <StackPanel>
+                    Text="{Binding ProtectionTitle}" />
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    IsEnabled="{Binding IsInterceptionSettingsEnabled}"
+                    Visibility="{Binding IsInterceptionSettingsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <ui:ToggleSwitch
+                        Margin="0,16,0,0"
+                        Command="{Binding ToggleInterceptionCommand}"
+                        CommandParameter="NewMenuItems"
+                        Content="{Binding InterceptNewMenuItemsLabel}"
+                        IsChecked="{Binding InterceptNewMenuItems, Mode=OneWay}" />
+                    <ui:TextBlock
+                        Margin="0,8,0,0"
+                        Opacity="0.72"
+                        Text="{Binding InterceptNewMenuItemsDescription}"
+                        TextWrapping="Wrap" />
+                    <ui:ToggleSwitch
+                        Margin="0,16,0,0"
+                        Command="{Binding ToggleInterceptionCommand}"
+                        CommandParameter="OpenWith"
+                        Content="{Binding InterceptOpenWithLabel}"
+                        IsChecked="{Binding InterceptOpenWith, Mode=OneWay}" />
+                    <ui:TextBlock
+                        Margin="0,8,0,0"
+                        Opacity="0.72"
+                        Text="{Binding InterceptOpenWithDescription}"
+                        TextWrapping="Wrap" />
+                    <ui:ToggleSwitch
+                        Margin="0,16,0,0"
+                        Command="{Binding ToggleInterceptionCommand}"
+                        CommandParameter="WpsOpenWith"
+                        Content="{Binding InterceptWpsOpenWithLabel}"
+                        IsChecked="{Binding InterceptWpsOpenWith, Mode=OneWay}" />
+                    <ui:TextBlock
+                        Margin="0,8,0,0"
+                        Opacity="0.72"
+                        Text="{Binding InterceptWpsOpenWithDescription}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <ui:ToggleSwitch
+                    Margin="0,16,0,0"
+                    Content="{Binding Win11ModernContextMenuDisabledLabel}"
+                    IsChecked="{Binding Win11ModernContextMenuDisabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    IsEnabled="{Binding IsWin11ContextMenuSettingEnabled}" />
                 <ui:TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Text="{Binding ThemeLabel}" />
-                <ComboBox
-                    Width="220"
-                    Margin="0,12,0,0"
-                    DisplayMemberPath="DisplayName"
-                    ItemsSource="{Binding AvailableThemes}"
-                    SelectedItem="{Binding SelectedTheme}" />
+                    Margin="0,8,0,0"
+                    Opacity="0.72"
+                    Text="{Binding Win11ModernContextMenuDisabledDescription}"
+                    TextWrapping="Wrap" />
             </StackPanel>
         </Border>
 
         <Border
-            Margin="0,0,10,10"
-            Background="{DynamicResource ControlFillColorSecondaryBrush}"
-            Style="{StaticResource CardBorderStyle}">
-            <StackPanel>
-                <ui:TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Text="{Binding LogLevelLabel}" />
-                <ComboBox
-                    Width="220"
-                    Margin="0,12,0,0"
-                    DisplayMemberPath="DisplayName"
-                    ItemsSource="{Binding AvailableLogLevels}"
-                    SelectedItem="{Binding SelectedLogLevel}" />
-            </StackPanel>
-        </Border>
-
-        <Border
-            MaxWidth="480"
-            Margin="0,0,10,10"
+            Margin="0,0,8,12"
             Background="{DynamicResource ControlFillColorSecondaryBrush}"
             Style="{StaticResource CardBorderStyle}"
             Visibility="{Binding IsServiceHosting, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -119,53 +125,10 @@
             </StackPanel>
         </Border>
 
-        <Border
-            Margin="0,0,10,10"
-            Background="{DynamicResource ControlFillColorSecondaryBrush}"
-            Style="{StaticResource CardBorderStyle}">
+        <Border Margin="0,0,8,12" Style="{StaticResource CardBorderStyle}">
             <StackPanel>
-                <ui:TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Text="{Binding ProtectionTitle}" />
-                <StackPanel
-                    HorizontalAlignment="Left"
-                    IsEnabled="{Binding IsInterceptionSettingsEnabled}"
-                    Visibility="{Binding IsInterceptionSettingsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <ui:ToggleSwitch
-                        Margin="0,16,0,0"
-                        Command="{Binding ToggleInterceptionCommand}"
-                        CommandParameter="NewMenuItems"
-                        Content="{Binding InterceptNewMenuItemsLabel}"
-                        IsChecked="{Binding InterceptNewMenuItems, Mode=OneWay}" />
-                    <ui:TextBlock
-                        Margin="0,8,0,0"
-                        Opacity="0.72"
-                        Text="{Binding InterceptNewMenuItemsDescription}"
-                        TextWrapping="Wrap" />
-                    <ui:ToggleSwitch
-                        Margin="0,16,0,0"
-                        Command="{Binding ToggleInterceptionCommand}"
-                        CommandParameter="OpenWith"
-                        Content="{Binding InterceptOpenWithLabel}"
-                        IsChecked="{Binding InterceptOpenWith, Mode=OneWay}" />
-                    <ui:TextBlock
-                        Margin="0,8,0,0"
-                        Opacity="0.72"
-                        Text="{Binding InterceptOpenWithDescription}"
-                        TextWrapping="Wrap" />
-                    <ui:ToggleSwitch
-                        Margin="0,16,0,0"
-                        Command="{Binding ToggleInterceptionCommand}"
-                        CommandParameter="WpsOpenWith"
-                        Content="{Binding InterceptWpsOpenWithLabel}"
-                        IsChecked="{Binding InterceptWpsOpenWith, Mode=OneWay}" />
-                    <ui:TextBlock
-                        Margin="0,8,0,0"
-                        Opacity="0.72"
-                        Text="{Binding InterceptWpsOpenWithDescription}"
-                        TextWrapping="Wrap" />
-                </StackPanel>
+                <ui:TextBlock FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"
+                              Text="{Binding LockNewContextMenuItemsLabel}" />
                 <Grid Margin="0,12,0,0">
                     <ui:Flyout IsOpen="{Binding IsRegistryProtectionWarningFlyoutOpen, Mode=TwoWay}" Placement="Top">
                         <StackPanel Width="340">
@@ -199,7 +162,7 @@
                     </ui:Flyout>
 
                     <ui:ToggleSwitch
-                        Content="{Binding LockNewContextMenuItemsLabel}"
+                        AutomationProperties.Name="{Binding LockNewContextMenuItemsLabel}"
                         IsChecked="{Binding LockNewContextMenuItems, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         IsEnabled="{Binding IsRegistryProtectionInteractionEnabled}"
                         Visibility="{Binding IsRegistryProtectionToggleVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
@@ -236,21 +199,67 @@
                         IsIndeterminate="True"
                         Visibility="{Binding IsRegistryProtectionBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
-                <ui:ToggleSwitch
-                    Margin="0,16,0,0"
-                    Content="{Binding Win11ModernContextMenuDisabledLabel}"
-                    IsChecked="{Binding Win11ModernContextMenuDisabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    IsEnabled="{Binding IsWin11ContextMenuSettingEnabled}" />
-                <ui:TextBlock
-                    Margin="0,8,0,0"
-                    Opacity="0.72"
-                    Text="{Binding Win11ModernContextMenuDisabledDescription}"
-                    TextWrapping="Wrap" />
             </StackPanel>
         </Border>
 
+        <WrapPanel>
+            <Border
+                Margin="0,0,8,12"
+                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <ui:TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="{Binding LanguageLabel}" />
+                    <ComboBox
+                        Width="220"
+                        Margin="0,12,0,0"
+                        DisplayMemberPath="DisplayName"
+                        ItemsSource="{Binding AvailableLanguages}"
+                        SelectedItem="{Binding SelectedLanguage}" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                Margin="0,0,8,12"
+                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <ui:TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="{Binding ThemeLabel}" />
+                    <ComboBox
+                        Width="220"
+                        Margin="0,12,0,0"
+                        DisplayMemberPath="DisplayName"
+                        ItemsSource="{Binding AvailableThemes}"
+                        SelectedItem="{Binding SelectedTheme}" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                Margin="0,0,8,12"
+                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <ui:TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="{Binding LogLevelLabel}" />
+                    <ComboBox
+                        Width="220"
+                        Margin="0,12,0,0"
+                        DisplayMemberPath="DisplayName"
+                        ItemsSource="{Binding AvailableLogLevels}"
+                        SelectedItem="{Binding SelectedLogLevel}" />
+                </StackPanel>
+            </Border>
+
+        </WrapPanel>
         <Border
-            Margin="0,0,10,10"
+            Margin="0,0,8,12"
             Background="{DynamicResource ControlFillColorSecondaryBrush}"
             Style="{StaticResource CardBorderStyle}"
             Visibility="{Binding IsServiceHosting, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -353,7 +362,7 @@
         </Border>
 
         <Border
-            Margin="0,0,10,10"
+            Margin="0,0,8,12"
             Background="{DynamicResource ControlFillColorSecondaryBrush}"
             Style="{StaticResource CardBorderStyle}">
             <StackPanel>
@@ -385,7 +394,7 @@
         </Border>
 
         <Border
-            Margin="0,0,10,10"
+            Margin="0,0,8,12"
             Background="{DynamicResource ControlFillColorSecondaryBrush}"
             Style="{StaticResource CardBorderStyle}">
             <StackPanel>
@@ -417,7 +426,7 @@
             </StackPanel>
         </Border>
         <Border
-            Margin="0,0,10,10"
+            Margin="0,0,8,12"
             Background="{DynamicResource ControlFillColorSecondaryBrush}"
             Style="{StaticResource CardBorderStyle}">
             <Grid MinWidth="260">
@@ -494,5 +503,5 @@
                     Visibility="{Binding IsPortableSingleFile, Converter={StaticResource BooleanToVisibilityConverter}}" />
             </Grid>
         </Border>
-    </WrapPanel>
+    </StackPanel>
 </Page>

@@ -1787,4 +1787,42 @@
   <data name="Review.Directory" xml:space="preserve"><value>在資料夾上按右鍵</value></data>
   <data name="Review.Background" xml:space="preserve"><value>資料夾內空白處</value></data>
   <data name="Review.Desktop" xml:space="preserve"><value>桌面空白處</value></data>
+  <data name="Home.Overview" xml:space="preserve"><value>總覽</value></data>
+  <data name="Home.Places" xml:space="preserve"><value>依位置管理</value></data>
+  <data name="Home.System" xml:space="preserve"><value>系統選單</value></data>
+  <data name="Home.Tools" xml:space="preserve"><value>進階工具</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>右鍵選單總覽</value></data>
+  <data name="Home.Pending" xml:space="preserve"><value>有 {0} 項變更等你確認</value></data>
+  <data name="Home.Empty" xml:space="preserve"><value>清單中暫無待審核項目</value></data>
+  <data name="Home.Scanning" xml:space="preserve"><value>正在檢查選單變更…</value></data>
+  <data name="Home.Portable" xml:space="preserve"><value>按需整理右鍵選單</value></data>
+  <data name="Home.Manual" xml:space="preserve"><value>可攜版只在開啟時掃描選單，離開後不會繼續監控。</value></data>
+  <data name="Home.Monitoring" xml:space="preserve"><value>攔截的捷徑會出現在待審核清單。關閉通知不會放行捷徑。</value></data>
+  <data name="Home.Review" xml:space="preserve"><value>查看待審核</value></data>
+  <data name="Home.Tasks" xml:space="preserve"><value>常用操作</value></data>
+  <data name="Home.Apps" xml:space="preserve"><value>整理軟體的捷徑</value></data>
+  <data name="Home.AppsHint" xml:space="preserve"><value>一次查看它在哪些位置出現</value></data>
+  <data name="Home.Desktop" xml:space="preserve"><value>桌面右鍵</value></data>
+  <data name="Home.DesktopHint" xml:space="preserve"><value>整理桌面空白處的捷徑</value></data>
+  <data name="Home.Files" xml:space="preserve"><value>檔案右鍵</value></data>
+  <data name="Home.FilesHint" xml:space="preserve"><value>管理在檔案上按右鍵時的選項</value></data>
+  <data name="Home.New" xml:space="preserve"><value>新增選單</value></data>
+  <data name="Home.NewHint" xml:space="preserve"><value>選擇可以直接新增的檔案類型</value></data>
+  <data name="Home.Open" xml:space="preserve"><value>開啟檔案</value></data>
+  <data name="Home.OpenHint" xml:space="preserve"><value>整理開啟檔案時可選的程式</value></data>
+  <data name="Home.Prefs" xml:space="preserve"><value>保護與設定</value></data>
+  <data name="Home.PrefsHint" xml:space="preserve"><value>調整攔截、系統匣與啟動行為</value></data>
+  <data name="Home.PortablePrefs" xml:space="preserve"><value>外觀與選單保護</value></data>
+  <data name="Home.Help" xml:space="preserve"><value>不知道要選哪一項？</value></data>
+  <data name="Home.Hint" xml:space="preserve"><value>在視窗頂端搜尋軟體名稱或選單文字，就能找到對應捷徑。</value></data>
+  <data name="Location.File" xml:space="preserve"><value>在任意檔案上按右鍵時可用的操作。特定格式請到「進階工具」查看。</value></data>
+  <data name="Location.AllObjects" xml:space="preserve"><value>同時適用於檔案與資料夾的操作，變更會影響兩處。</value></data>
+  <data name="Location.Folder" xml:space="preserve"><value>適用於一般與部分系統資料夾。實體資料夾請查看「目錄」。</value></data>
+  <data name="Location.Directory" xml:space="preserve"><value>在磁碟上的資料夾圖示按右鍵時顯示的操作。</value></data>
+  <data name="Location.Background" xml:space="preserve"><value>開啟資料夾，在空白處按右鍵。部分操作也會出現在桌面。</value></data>
+  <data name="Location.Desktop" xml:space="preserve"><value>在桌面空白處按右鍵時顯示的操作。部分項目與資料夾空白處共用。</value></data>
+  <data name="Location.Drive" xml:space="preserve"><value>在本機內對磁碟或卸除式儲存裝置按右鍵時顯示的操作。</value></data>
+  <data name="Location.Library" xml:space="preserve"><value>檔案總管中文件、圖片等媒體櫃的捷徑。</value></data>
+  <data name="Location.Computer" xml:space="preserve"><value>在本機圖示按右鍵時顯示的捷徑。</value></data>
+  <data name="Location.RecycleBin" xml:space="preserve"><value>在資源回收筒圖示按右鍵時顯示的操作。</value></data>
 </root>

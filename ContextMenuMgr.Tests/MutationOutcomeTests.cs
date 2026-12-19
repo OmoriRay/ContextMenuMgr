@@ -271,6 +271,16 @@ public sealed class MutationOutcomeTests
                     using var search = new ContextMenuGlobalSearchService(workspace, win11, localization, icons, settings);
                     using var shell = new ShellViewModel(workspace, localization, win11, search,
                         new GlobalSearchNavigationFilterService(), null!, new ExplorerRestartStateService(), client);
+                    // Two registration locations for one shortcut must count as one review on the home page.
+                    using var anotherLocation = new ContextMenuItemViewModel(regular.Entry with
+                    {
+                        Id = "classic|other-location", Category = ContextMenuCategory.Directory
+                    }, localization, icons, null!);
+                    var headline = shell.HomeHeadline;
+                    workspace.Items.Add(anotherLocation);
+                    Assert.Equal("2", shell.ApprovalsBadge.Value);
+                    Assert.Equal(headline, shell.HomeHeadline);
+                    workspace.Items.Remove(anotherLocation);
                     OpenWithPendingReview Review(string name, OpenWithReviewStatus status, string version = "observed")
                     {
                         var path = $@"HKEY_USERS\{sid}\Software\Classes\Applications\{name}.exe";

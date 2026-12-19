@@ -14,7 +14,7 @@
 
         <Style x:Key="ModernNavigationItemButtonStyle" TargetType="Button">
             <Setter Property="Height" Value="40" />
-            <Setter Property="Margin" Value="4,1" />
+            <Setter Property="Margin" Value="5,2" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Background" Value="Transparent" />
@@ -27,13 +27,13 @@
                         <Border
                             x:Name="ItemRoot"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="4"
+                            CornerRadius="8"
                             SnapsToDevicePixels="True">
                             <Grid>
                                 <Border
                                     x:Name="SelectionIndicator"
                                     Width="3"
-                                    Height="18"
+                                    Height="22"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="{DynamicResource NavigationViewSelectionIndicatorForeground}"
@@ -163,7 +163,9 @@
             Width="{Binding ActualPaneLength, ElementName=Root}"
             Background="{DynamicResource ApplicationBackgroundBrush}"
             BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-            BorderThickness="0,0,1,0"
+            BorderThickness="1"
+            Padding="2,6"
+            CornerRadius="12"
             Visibility="{Binding IsPaneVisible, ElementName=Root, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Grid>
                 <Grid.RowDefinitions>

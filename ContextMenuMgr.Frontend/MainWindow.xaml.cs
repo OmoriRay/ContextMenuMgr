@@ -89,15 +89,6 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     }
 
     /// <summary>
-    /// Gets a value indicating whether the navigation host is currently showing the given page type.
-    /// Before the window loads, the pending page type is what OnLoaded will show.
-    /// </summary>
-    public bool IsShowingPage(Type pageType)
-        => IsLoaded
-            ? RootNavigation.CurrentContent?.GetType() == pageType
-            : (_pendingPageType ?? typeof(FileContextMenuPage)) == pageType;
-
-    /// <summary>
     /// Executes bring To Foreground.
     /// </summary>
     public void BringToForeground()
@@ -255,7 +246,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         QueueTitleBarLayoutUpdate();
-        var targetPageType = _pendingPageType ?? typeof(FileContextMenuPage);
+        var targetPageType = _pendingPageType ?? typeof(HomePage);
         RootNavigation.Navigate(targetPageType);
         _updateCheckService.StartInitialCheck();
     }
